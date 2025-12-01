@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yves Lecine - Gestionnaire Comptable & RH</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        nav a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .realisation-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border-top: 4px solid #764ba2;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .realisation-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(118, 75, 162, 0.25);
+        }
+
+        .realisation-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .realisation-card h3 {
+            color: #764ba2;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+
+        .realisation-card p {
+            color: #666;
+            line-height: 1.6;
+            flex-grow: 1;
+            margin-bottom: 15px;
+        }
+
+        .realisation-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        section {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+
+        .competences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .competence-card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .competence-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .competence-card h3 {
+            margin-top: 0;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .competence-card ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .competence-card li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .competence-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .experience-item {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #764ba2;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .experience-title {
+            font-size: 1.3em;
+            color: #764ba2;
+            font-weight: 700;
+        }
+
+        .experience-date {
+            color: #666;
+            font-style: italic;
+        }
+
+        .experience-company {
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .experience-item ul {
+            margin-left: 20px;
+        }
+
+        .experience-item li {
+            margin-bottom: 8px;
+        }
+
+        .valeurs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .valeur-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 50%);
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+
+        .valeur-card:hover {
+            transform: scale(1.05);
+        }
+
+        .valeur-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .valeur-card h3 {
+            margin: 0;
+            color: #667eea;
+        }
+
+        .atouts-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .atout-item {
+            background: #667eea;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .atout-item:hover {
+            background: #764ba2;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            border: none;
+        }
+
+        .btn-contact {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            margin: 10px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            header p {
+                font-size: 1.1em;
+            }
+
+            section {
+                padding: 25px;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Yves Lecine</h1>
+            <p>Gestionnaire Comptable & Ressources Humaines</p>
+            <p style="font-size: 1.1em; margin-top: 10px;">Expertise PCG | M22 | M57 | EPRD | Paie</p>
+            <div class="contact-info">
+                <div class="contact-item">📧 yves-lecine@hotmail.com</div>
+                <div class="contact-item">📞 06 28 23 11 33</div>
+                <div class="contact-item">📍 Castelnau-Durban (09)</div>
+            </div>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#profil">Profil</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#realisations">Réalisations</a></li>
+                <li><a href="#experiences">Expériences</a></li>
+                <li><a href="#valeurs">Valeurs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <section id="profil">
+            <h2>À propos de moi</h2>
+            <p style="font-size: 1.15em; line-height: 1.8; color: #555;">
+                Professionnel polyvalent en comptabilité privée, publique, budgétaire et gestion des ressources humaines, j'interviens auprès de collectivités, établissements médico-sociaux et PME pour sécuriser et optimiser les opérations comptables, RH et administratives.
+            </p>
+            <p style="font-size: 1.1em; line-height: 1.8; color: #555; margin-top: 20px;">
+                Doté d'une forte autonomie et animé par une curiosité intellectuelle, je m'adapte continuellement à de nouveaux environnements et défis. Ma capacité à travailler en équipe me permet de collaborer efficacement pour atteindre les objectifs communs.
+            </p>
+
+            <h3 style="margin-top: 30px;">Atouts personnels</h3>
+            <div class="atouts-list">
+                <div class="atout-item">Rigueur</div>
+                <div class="atout-item">Autonomie</div>
+                <div class="atout-item">Esprit d'équipe</div>
+                <div class="atout-item">Curiosité intellectuelle</div>
+                <div class="atout-item">Organisation</div>
+                <div class="atout-item">Écoute active</div>
+            </div>
+        </section>
+
+        <section id="competences">
+            <h2>Compétences clés</h2>
+            <div class="competences-grid">
+                <div class="competence-card">
+                    <h3>📊 Comptabilité & Budget</h3>
+                    <ul>
+                        <li>Plan Comptable Général (PCG)</li>
+                        <li>Référentiels M22 et M57</li>
+                        <li>Élaboration EPRD/ERRD</li>
+                        <li>Comptes administratifs</li>
+                        <li>Titres et mandats</li>
+                        <li>Amortissements et immobilisations</li>
+                        <li>Tableaux de bord budgétaires</li>
+                        <li>Révision comptable</li>
+                    </ul>
+                </div>
+
+                <div class="competence-card">
+                    <h3>👥 Ressources Humaines & Paie</h3>
+                    <ul>
+                        <li>Logiciel SILAE (paie)</li>
+                        <li>Saisie variables de paie</li>
+                        <li>Suivi IJSS et prévoyance</li>
+                        <li>DSN et taxe sur les salaires</li>
+                        <li>Contrats de travail et DPAE</li>
+                        <li>Suivi temps de travail</li>
+                        <li>Dossiers agents</li>
+                        <li>Bilan social annuel</li>
+                    </ul>
+                </div>
+
+                <div class="competence-card">
+                    <h3>🖥️ Outils informatiques</h3>
+                    <ul>
+                        <li>EPSILOG (comptabilité)</li>
+                        <li>ARCHE-MEDISYS (planning, facturation)</li>
+                        <li>SILAE (logiciel de paie)</li>
+                        <li>BERGER-LEVRAULT (logiciel public)</li>
+                        <li>EBP et CIEL Compta</li>
+                        <li>Pack Office (Excel avancé, Word, PowerPoint)</li>
+                    </ul>
+                </div>
+
+                <div class="competence-card">
+                    <h3>📑 Administratif & Gestion</h3>
+                    <ul>
+                        <li>Rapprochement bancaire</li>
+                        <li>Déclarations TVA</li>
+                        <li>Suivi comptes de tiers</li>
+                        <li>Gestion documentaire</li>
+                        <li>Facturation et devis</li>
+                        <li>Accueil physique et téléphonique</li>
+                        <li>Archivage et classement</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="experiences">
+            <h2>Expériences professionnelles</h2>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Comptable</div>
+                        <div class="experience-company">M. Goyhenetche, Les Bordes</div>
+                    </div>
+                    <div class="experience-date">Mars 2016 - Septembre 2024</div>
+                </div>
+                <ul>
+                    <li>Tenue de la comptabilité pour 6 établissements sur 3 axes analytiques</li>
+                    <li>Élaboration et suivi des budgets : EPRD, ERRD, comptes administratifs</li>
+                    <li>Paie : saisie des variables dans SILAE pour 100 salariés</li>
+                    <li>Gestion des primes, congés, ancienneté, DSN, taxe sur les salaires</li>
+                    <li>Révision comptable et écritures de fin d'exercice</li>
+                    <li>Gestion des amortissements, CCA, PCA, CAP, provisions</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Comptable</div>
+                        <div class="experience-company">Ateliers du Sud, Fendeille</div>
+                    </div>
+                    <div class="experience-date">Juin 2010 - Novembre 2014</div>
+                </div>
+                <ul>
+                    <li>Tenue de la comptabilité générale (logiciel EBP)</li>
+                    <li>Établissement des devis, bons de commande, factures</li>
+                    <li>Déclaration de TVA</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Gestion des comptes</div>
+                        <div class="experience-company">URSSAF, Carcassonne</div>
+                    </div>
+                    <div class="experience-date">Octobre 2009 - Mars 2010</div>
+                </div>
+                <ul>
+                    <li>Contrôle et correction des déclarations : BRC, DNS</li>
+                    <li>Saisie des déclarations de CA des auto-entrepreneurs</li>
+                    <li>Écritures de compte à compte et de période à période</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Comptable</div>
+                        <div class="experience-company">Plâtrerie Baldo, Arzens</div>
+                    </div>
+                    <div class="experience-date">Juin 1999 - Juillet 2006</div>
+                </div>
+                <ul>
+                    <li>Comptabilisation des factures et rapprochement bancaire</li>
+                    <li>Suivi des comptes de tiers</li>
+                    <li>Déclaration de TVA trimestrielle</li>
+                    <li>Suivi des immobilisations et amortissements (logiciel EBP)</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Accueil et Organisation</div>
+                        <div class="experience-company">Office de Tourisme du Couserans, Saint-Girons</div>
+                    </div>
+                    <div class="experience-date">Avril 1997 - Avril 1999</div>
+                </div>
+                <ul>
+                    <li>Agent d'accueil à l'office de tourisme</li>
+                    <li>Encadrement et organisation de manifestations</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="realisations">
+            <h2>Réalisations professionnelles</h2>
+            <p style="font-size: 1.1em; color: #555; margin-bottom: 30px;">
+                Exemples concrets d'outils et de documents que j'ai conçus et utilisés dans mes missions
+            </p>
+
+            <div class="competences-grid">
+                <div class="realisation-card">
+                    <div class="realisation-icon">📊</div>
+                    <h3>Tableaux de bord budgétaires</h3>
+                    <p>Suivi multi-établissements avec analyse des écarts, taux de réalisation et projections sur Excel</p>
+                    <div class="realisation-tags">
+                        <span class="tag">Excel avancé</span>
+                        <span class="tag">Tableaux croisés</span>
+                        <span class="tag">Graphiques</span>
+                    </div>
+                </div>
+
+                <div class="realisation-card">
+                    <div class="realisation-icon">💰</div>
+                    <h3>Modèles EPRD / ERRD</h3>
+                    <p>Élaboration de modèles standardisés pour les documents budgétaires réglementaires M22 et M57</p>
+                    <div class="realisation-tags">
+                        <span class="tag">M22</span>
+                        <span class="tag">M57</span>
+                        <span class="tag">Budget</span>
+                    </div>
+                </div>
+
+                <div class="realisation-card">
+                    <div class="realisation-icon">👥</div>
+                    <h3>Outils de paie SILAE</h3>
+                    <p>Tableaux de préparation des variables de paie, suivi des IJSS et de la prévoyance pour 100 salariés</p>
+                    <div class="realisation-tags">
+                        <span class="tag">SILAE</span>
+                        <span class="tag">IJSS</span>
+                        <span class="tag">DSN</span>
+                    </div>
+                </div>
+
+                <div class="realisation-card">
+                    <div class="realisation-icon">🏢</div>
+                    <h3>Suivi des immobilisations</h3>
+                    <p>Tableaux Excel de suivi des immobilisations avec calcul automatique des amortissements et valeurs nettes</p>
+                    <div class="realisation-tags">
+                        <span class="tag">Amortissements</span>
+                        <span class="tag">Inventaire</span>
+                        <span class="tag">Formules Excel</span>
+                    </div>
+                </div>
+
+                <div class="realisation-card">
+                    <div class="realisation-icon">📈</div>
+                    <h3>Tableaux d'analyse comptable</h3>
+                    <p>Outils de révision comptable : balance âgée, suivi des comptes de tiers, rapprochements bancaires automatisés</p>
+                    <div class="realisation-tags">
+                        <span class="tag">Révision</span>
+                        <span class="tag">Contrôle</span>
+                        <span class="tag">Analyse</span>
+                    </div>
+                </div>
+
+                <div class="realisation-card">
+                    <div class="realisation-icon">📑</div>
+                    <h3>Documentation RH</h3>
+                    <p>Modèles de contrats de travail, DPAE, suivi des congés et absences, tableaux de gestion des plannings</p>
+                    <div class="realisation-tags">
+                        <span class="tag">Contrats</span>
+                        <span class="tag">Congés</span>
+                        <span class="tag">Planning</span>
+                    </div>
+                </div>
+
+                <div class="realisation-card">
+                    <div class="realisation-icon">🎯</div>
+                    <h3>Reporting de gestion</h3>
+                    <p>Tableaux de bord de suivi mensuel avec indicateurs clés : trésorerie, masse salariale, charges par service</p>
+                    <div class="realisation-tags">
+                        <span class="tag">KPI</span>
+                        <span class="tag">Trésorerie</span>
+                        <span class="tag">Analytique</span>
+                    </div>
+                </div>
+
+                <div class="realisation-card">
+                    <div class="realisation-icon">✅</div>
+                    <h3>Check-lists de clôture</h3>
+                    <p>Procédures détaillées et check-lists pour les opérations de fin d'exercice (CCA, PCA, provisions, subventions)</p>
+                    <div class="realisation-tags">
+                        <span class="tag">Clôture</span>
+                        <span class="tag">Procédures</span>
+                        <span class="tag">Contrôle</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); padding: 25px; border-radius: 12px; margin-top: 30px; border-left: 4px solid #667eea;">
+                <h3 style="margin-top: 0;">💡 Expertise Excel</h3>
+                <p style="margin-bottom: 15px;">Maîtrise avancée d'Excel pour la création d'outils de gestion :</p>
+                <ul style="margin-left: 20px;">
+                    <li>Formules complexes (RECHERCHEV, SI, SOMME.SI.ENS, etc.)</li>
+                    <li>Tableaux croisés dynamiques pour analyses multi-critères</li>
+                    <li>Graphiques et visualisations de données</li>
+                    <li>Mise en forme conditionnelle pour alertes automatiques</li>
+                    <li>Validation des données et protection de feuilles</li>
+                    <li>Macros simples pour automatisation des tâches répétitives</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                <p style="font-size: 1.1em; color: #667eea; font-weight: 600;">
+                    📁 Exemples de réalisations disponibles sur demande (versions anonymisées)
+                </p>
+            </div>
+        </section>
+
+        <section id="formation">
+            <h2>Diplômes & Formations</h2>
+            <div class="experience-item">
+                <div class="experience-title">DESCF & DECF</div>
+                <div class="experience-company">ITEC, Toulouse</div>
+                <div class="experience-date">Avril 2003 - Juin 2006</div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-title">DPECF & BTS Gestion et Comptabilité des Entreprises</div>
+                <div class="experience-company">Lycée Gabriel Fauré, Foix</div>
+                <div class="experience-date">Septembre 1992 - Juin 1994</div>
+            </div>
+
+            <h3 style="margin-top: 30px;">Formations continues récentes</h3>
+            <ul style="margin-left: 20px; margin-top: 15px;">
+                <li><strong>L'IA au service des élus</strong> - FDEL (Octobre 2025)</li>
+                <li><strong>Voter, exécuter et rendre compte d'un budget</strong> - FDEL (Décembre 2023)</li>
+            </ul>
+        </section>
+
+        <section id="valeurs">
+            <h2>Valeurs & Engagement</h2>
+            
+            <h3>💼 Valeurs professionnelles</h3>
+            <div class="valeurs-grid">
+                <div class="valeur-card">
+                    <div class="valeur-icon">🎯</div>
+                    <h3>Sens du service</h3>
+                    <p>Public et privé</p>
+                </div>
+                <div class="valeur-card">
+                    <div class="valeur-icon">✓</div>
+                    <h3>Rigueur</h3>
+                    <p>Fiabilité des données</p>
+                </div>
+                <div class="valeur-card">
+                    <div class="valeur-icon">🔒</div>
+                    <h3>Discrétion</h3>
+                    <p>Professionnelle</p>
+                </div>
+                <div class="valeur-card">
+                    <div class="valeur-icon">💡</div>
+                    <h3>Initiative</h3>
+                    <p>Organisation proactive</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">🤝 Engagement citoyen</h3>
+            <div class="experience-item" style="margin-top: 20px;">
+                <div class="experience-title">Conseiller municipal</div>
+                <div class="experience-company">Mairie de Castelnau-Durban</div>
+                <div class="experience-date">Depuis 2019</div>
+                <ul>
+                    <li>Membre de la commission finances (budget communal)</li>
+                    <li>Membre de la commission culture</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-title">Président d'association</div>
+                <div class="experience-company">Les Amis du Patrimoine de Castelnau-Durban</div>
+                <div class="experience-date">Depuis 2023</div>
+                <ul>
+                    <li>Dossiers de subventions et gestion administrative</li>
+                    <li>Création d'affiches et communication</li>
+                    <li>Récolte de fonds pour travaux patrimoniaux</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact" class="cta-section">
+            <h2>Intéressé par mon profil ?</h2>
+            <p style="font-size: 1.2em; margin: 20px 0;">N'hésitez pas à me contacter pour échanger sur vos besoins</p>
+            <div>
+                <a href="mailto:yves-lecine@hotmail.com" class="btn-contact">📧 M'envoyer un email</a>
+                <a href="tel:+33628231133" class="btn-contact">📞 M'appeler</a>
+            </div>
+            <div style="margin-top: 25px;">
+                <a href="https://academy.grimp.io/share?profile=XdvtaGFSbCRG" class="btn-contact" target="_blank">🔗 Voir mon portfolio complet</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 Yves Lecine - Tous droits réservés</p>
+            <p style="margin-top: 10px; color: #999;">Castelnau-Durban, Occitanie | Permis B</p>
+        </footer>
+    </div>
+</body>
+</html>
